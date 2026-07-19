@@ -21,7 +21,7 @@ import { SIGNATURE_HEADER } from "./signature.js";
  *  - POST /webhook       signed deliveries
  *  - GET  /healthz       liveness
  *  - GET  /admin/state   processed / skipped-stale / DLQ / pending counts
- *  - POST /admin/replay  { eventId } or { all: true } — re-deliver dead letters
+ *  - POST /admin/replay  { eventId } or { all: true } to re-deliver dead letters
  *  - POST /admin/reset   clear all state (the simulator calls this first)
  *
  * The /admin surface is unauthenticated and exists for the local demo only;

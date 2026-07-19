@@ -24,7 +24,7 @@ import { isWebhookEvent, type WebhookEvent } from "./types.js";
  *  - 400 rejected:  bad signature, bad JSON, or not an event. The sender is
  *                   told immediately; nothing is processed.
  *  - 200 duplicate: the event id was already claimed. Answering 2xx (not an
- *                   error) is deliberate — it tells a retrying sender to stop.
+ *                   error) is deliberate: it tells a retrying sender to stop.
  *  - 202 accepted:  the event is claimed and queued; processing (with retries
  *                   and dead-lettering) happens asynchronously, which is why
  *                   the response is "accepted", not "processed".
@@ -96,7 +96,7 @@ export class WebhookPipeline {
   /**
    * Handle one HTTP delivery: verify the signature over the raw body, parse,
    * claim the idempotency key, and (for first deliveries) start async
-   * processing. Never throws for bad input — malformed deliveries become
+   * processing. Never throws for bad input: malformed deliveries become
    * 400 decisions, and the process stays alive.
    */
   async handleDelivery(

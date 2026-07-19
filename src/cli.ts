@@ -17,7 +17,7 @@ const DEFAULT_PORT = 8787;
 
 /**
  * Built-in demo secret so serve + simulate agree with zero configuration.
- * It is intentionally public and worthless — override it with
+ * It is intentionally public and worthless. Override it with
  * WEBHOOK_SECRET or --secret for anything beyond the local demo.
  */
 export const DEFAULT_SECRET = "whsec_demo_playground_secret";
@@ -203,7 +203,7 @@ async function sign(args: string[]): Promise<void> {
 }
 
 function printHelp(): void {
-  console.log(`webhook-gauntlet — webhook reliability toolkit
+  console.log(`webhook-gauntlet: webhook reliability toolkit
 
 Usage:
   gauntlet serve     [--port ${DEFAULT_PORT}] [--secret <s>] [--tolerance 300]

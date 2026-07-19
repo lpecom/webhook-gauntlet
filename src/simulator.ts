@@ -330,7 +330,7 @@ function buildScenarios(runId: string): Scenario[] {
       name: "rejects malformed JSON without crashing",
       async run(client) {
         // Validly signed garbage: the signature covers raw bytes, so it
-        // verifies — the JSON parse is what must fail safely.
+        // verifies. The JSON parse is what must fail safely.
         const raw = '{"id": "evt_broken", "type": ';
         const res = await client.deliverRaw(raw, client.signRaw(raw));
         const alive = await client.healthy();

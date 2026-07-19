@@ -4,8 +4,8 @@
  * delay(attempt) = min(maxDelayMs, baseDelayMs * factor^(attempt - 1))
  * then jittered:
  *  - "none":  the raw exponential value (deterministic; used in tests)
- *  - "full":  uniform in [0, delay)        — AWS-style full jitter
- *  - "equal": uniform in [delay/2, delay)  — keeps a floor, spreads the herd
+ *  - "full":  uniform in [0, delay)        (AWS-style full jitter)
+ *  - "equal": uniform in [delay/2, delay)  (keeps a floor, spreads the herd)
  */
 
 export interface RetryPolicy {
