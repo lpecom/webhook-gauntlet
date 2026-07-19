@@ -1,0 +1,48 @@
+{
+  "name": "webhook-gauntlet",
+  "version": "0.1.0",
+  "description": "Webhook reliability toolkit: Stripe-style signature verification, idempotent processing, retries with exponential backoff, a dead-letter queue with replay, and an adversarial simulator that demonstrates every guarantee instead of claiming it.",
+  "type": "module",
+  "license": "MIT",
+  "author": "Lucas Piffer",
+  "engines": {
+    "node": ">=20"
+  },
+  "bin": {
+    "gauntlet": "bin/gauntlet.js"
+  },
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "files": [
+    "dist",
+    "bin",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json",
+    "typecheck": "tsc -p tsconfig.json",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "serve": "npm run -s build && node dist/cli.js serve",
+    "simulate": "npm run -s build && node dist/cli.js simulate",
+    "demo": "npm run -s build && node dist/cli.js simulate --standalone",
+    "replay": "npm run -s build && node dist/cli.js replay --all",
+    "prepare": "npm run build"
+  },
+  "keywords": [
+    "webhook",
+    "stripe",
+    "hmac",
+    "signature-verification",
+    "idempotency",
+    "retry",
+    "dead-letter-queue",
+    "reliability"
+  ],
+  "devDependencies": {
+    "@types/node": "^26.1.1",
+    "typescript": "^7.0.2",
+    "vitest": "^4.1.10"
+  }
+}
