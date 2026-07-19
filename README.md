@@ -169,4 +169,4 @@ This is a demonstration toolkit, deliberately small. It is **not** production so
 
 ## License
 
-MIT © 2026 Lucas Piffer
+MIT — see [LICENSE](LICENSE). © 2026 Lucas Piffer
